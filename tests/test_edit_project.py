@@ -106,8 +106,20 @@ class EditProjectContract(unittest.TestCase):
         over = {"image-sdk": {**empty, "large": {"native/src/qwi_project.c": [1864, 78374]}}}
         failures = audit_engine.compare(before, over, policy)["failures"]
         self.assertIn("SIZE image-sdk/native/src/qwi_project.c 1864 lines > 1863", failures)
-        pdf_at = {"pdf": {**empty, "large": {"src/pdf_edit.c": [4179, 169761]}}}
+        pdf_at = {"pdf": {**empty, "large": {"src/pdf_edit.c": [4185, 170227]}}}
         self.assertEqual(audit_engine.compare({"pdf": empty}, pdf_at, policy)["failures"], [])
+        pdf_test_at = {"pdf": {**empty, "large": {"tests/pdf_write_test.c": [4266, 170040]}}}
+        self.assertEqual(audit_engine.compare({"pdf": empty}, pdf_test_at, policy)["failures"], [])
+        pdf_test_over = {"pdf": {**empty, "large": {"tests/pdf_write_test.c": [4267, 170040]}}}
+        self.assertIn("SIZE pdf/tests/pdf_write_test.c 4267 lines > 4266",
+                      audit_engine.compare({"pdf": empty}, pdf_test_over, policy)["failures"])
+        unicode_at = {"unicode": {**empty, "large": {"tests/unicode_test.c": [82274, 10739650]}}}
+        self.assertEqual(audit_engine.compare({"unicode": empty}, unicode_at, policy)["failures"], [])
+        unicode_over = {"unicode": {**empty, "large": {"tests/unicode_test.c": [82275, 10739650]}}}
+        self.assertIn("SIZE unicode/tests/unicode_test.c 82275 lines > 82274",
+                      audit_engine.compare({"unicode": empty}, unicode_over, policy)["failures"])
+        ir_at = {"ir": {**empty, "large": {"src/paged.c": [1584, 60449]}}}
+        self.assertEqual(audit_engine.compare({"ir": empty}, ir_at, policy)["failures"], [])
         unlisted = {"image-sdk": {**empty, "large": {"native/src/new_huge.c": [1501, 10]}}}
         self.assertTrue(audit_engine.compare(before, unlisted, policy)["failures"])
 

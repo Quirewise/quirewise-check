@@ -148,6 +148,37 @@ class Audit(unittest.TestCase):
         _, issues = engine.graph({"cli": private}, POLICY)
         self.assertIn("cli PRIVATE cli -> quirewise/pdf/internal/pdf_internal.h", issues)
 
+    def test_m4_feature_library_edges_are_directional(self):
+        self.assertEqual(list(engine.links(
+            "target_link_libraries(quirewise_shaping PUBLIC Quirewise::Unicode)",
+            "shaping", POLICY)), ["unicode"])
+        self.assertEqual(list(engine.links(
+            "target_link_libraries(quirewise_render PUBLIC Quirewise::Graphics)",
+            "render", POLICY)), ["graphics"])
+        self.assertEqual(list(engine.links(
+            "target_link_libraries(quirewise_pdf PRIVATE Quirewise::Font "
+            "Quirewise::Geometry Quirewise::Layout Quirewise::Shaping Quirewise::Unicode)",
+            "pdf", POLICY)), ["font", "geometry", "layout", "shaping", "unicode"])
+        for name, forbidden in (
+                ("geometry", "pdf"), ("unicode", "pdf"), ("color", "pdf"),
+                ("shaping", "pdf"), ("font", "pdf"), ("layout", "pdf"),
+                ("raster", "graphics"), ("graphics", "render"),
+                ("render", "raster"), ("render", "pdf"), ("unicode", "shaping")):
+            src = "target_link_libraries(quirewise_%s PRIVATE Quirewise::%s)" % (
+                name, forbidden.capitalize())
+            issues = engine.graph({name: repo(name, **{"CMakeLists.txt": src})}, POLICY)[1]
+            self.assertIn("BOUNDARY %s -> %s" % (name, forbidden), issues)
+        issues = engine.graph({"pdf": repo("pdf", **{
+            "CMakeLists.txt": "target_link_libraries(quirewise_pdf PRIVATE Quirewise::Render)"
+        })}, POLICY)[1]
+        self.assertIn("BOUNDARY pdf -> render", issues)
+        for name, owner in (("graphics", "Graphics"), ("raster", "Raster")):
+            state = repo(name, **{
+                "CMakeLists.txt": "target_link_libraries(quirewise_%s PRIVATE Quirewise::%s)" % (
+                    name, owner)})
+            self.assertNotIn("BOUNDARY %s -> %s" % (name, name),
+                             engine.graph({name: state}, POLICY)[1])
+
 
 if __name__ == "__main__":
     unittest.main()

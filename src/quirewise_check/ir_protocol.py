@@ -8,18 +8,23 @@ import struct
 from .audit_engine import git
 
 
-HEADERS = ("quirewise/ir/binary.h", "quirewise/ir/ir.h", "quirewise/ir/text.h")
+HEADERS = ("quirewise/ir/binary.h", "quirewise/ir/ir.h", "quirewise/ir/paged.h",
+           "quirewise/ir/text.h")
 FILES = ("CMakeLists.txt", "include/quirewise/ir/ir.h", "include/quirewise/ir/binary.h",
-         "tests/vectors/minimal.qwir", "tests/vectors/minimal.qwb")
+         "include/quirewise/ir/paged.h", "tests/vectors/minimal.qwir",
+         "tests/vectors/minimal.qwb")
 
 
 def valid_contract(contract):
     if not isinstance(contract, dict):
         return False
     patterns = {"package_version": r"[0-9]+\.[0-9]+\.[0-9]+",
+                "qwp": r"[0-9]+\.[0-9]+",
                 "qwir": r"[0-9]+\.[0-9]+", "qwb": r"[0-9]+\.[0-9]+",
                 "qwir_sha256": r"[a-f0-9]{64}", "qwb_sha256": r"[a-f0-9]{64}"}
-    return (type(contract.get("abi")) is int and contract["abi"] > 0
+    ints = ("abi", "paged_abi", "paged_header_size", "paged_page_entry_size",
+            "paged_resource_entry_size", "paged_required_base")
+    return (all(type(contract.get(key)) is int and contract[key] > 0 for key in ints)
             and all(isinstance(contract.get(key), str) and re.fullmatch(pattern, contract[key])
                     for key, pattern in patterns.items()))
 
@@ -44,7 +49,7 @@ def check_contract(files, exports, contract):
     if missing:
         return errors + ["IR_MISSING " + name for name in missing]
 
-    cmake, core, binary, text, wire = (files[name] for name in FILES)
+    cmake, core, binary, paged, text, wire = (files[name] for name in FILES)
     package = contract["package_version"].encode("ascii")
     versions = re.findall(rb"(?im)^\s*project\s*\(\s*QuirewiseIr\s+VERSION\s+([0-9.]+)\b", cmake)
     if versions != [package] or not re.search(
@@ -62,6 +67,15 @@ def check_contract(files, exports, contract):
     macro(core, b"QWIR_ABI_VERSION", str(contract["abi"]).encode("ascii") + b"u")
     for key, number in zip((b"MAJOR", b"MINOR"), contract["qwb"].split(".")):
         macro(binary, b"QWIR_BINARY_" + key, number.encode("ascii") + b"u")
+    for key, number in zip((b"MAJOR", b"MINOR"), contract["qwp"].split(".")):
+        macro(paged, b"QWIR_PAGED_FORMAT_" + key, number.encode("ascii") + b"u")
+    macro(paged, b"QWIR_PAGED_ABI_VERSION", str(contract["paged_abi"]).encode("ascii") + b"u")
+    for key, field in ((b"QWIR_PAGED_HEADER_SIZE", "paged_header_size"),
+                       (b"QWIR_PAGED_PAGE_ENTRY_SIZE", "paged_page_entry_size"),
+                       (b"QWIR_PAGED_RESOURCE_ENTRY_SIZE", "paged_resource_entry_size")):
+        macro(paged, key, str(contract[field]).encode("ascii") + b"u")
+    macro(paged, b"QWIR_PAGED_REQUIRED_BASE",
+          ("0x%08xu" % contract["paged_required_base"]).encode("ascii"))
     if not text.startswith(b"qwir " + contract["qwir"].encode("ascii") + b";\n"):
         errors.append("IR_VERSION QWIR text preamble")
     if (len(wire) < 40 or not wire.startswith(b"QWIRBIN\0")

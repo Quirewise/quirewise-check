@@ -54,9 +54,11 @@ Use the native library profile for an independent IR checkout.
 ```
 
 The static job reads the candidate Git commit. It checks the QuirewiseIr
-package version, Quirewise::Ir target, reviewed headers, ABI, QWIR and QWB
-versions and frozen fixture digests under P04. Update these reviewed inputs
-together when changing the protocol. Runtime checks require both codecs,
+package version, Quirewise::Ir target, reviewed headers (`binary.h`, `ir.h`,
+`paged.h`, `text.h`), ABI, QWIR/QWB/QWP versions, the QWP 1.0 paged-format
+constants (paged ABI, header/page/resource entry sizes and required base) and
+frozen fixture digests under P04. Update these reviewed inputs together when
+changing the protocol. Runtime checks require both codecs,
 the frozen-vector and interchange tests, memory tests, and installed C and
 C++ consumers. IR remains a non-baseline library with no dependencies of its
 own, but it is now a reviewed transitive dependency of the optional PDF/Image
@@ -128,9 +130,9 @@ Required jobs for the pilot product (`quirewise-pdf-sdk`, native SDK):
 
 ## Standalone repositories and peer exports
 
-The baseline snapshot contains the 25 established public repositories. Repositories onboarded after that snapshot (`av1`, `hevc`, `webp`, `jxl`, `tiff`, `heif`, `pixel`, `ir`, and the public SDK `image-sdk`) are registered in the trusted registry with `baseline_package: false`; they do not extend the historical baseline. Their dependency direction is declared in `allowed` (for example `tiff -> ccitt, deflate, jpeg, types`, `heif -> av1, hevc`, optional dialects `image`/`pdf` -> `ir`, and `image-sdk` native component -> `image`, `ir`, `pixel`; the codec, pixel and IR repositories have no reverse dependency on Image, PDF, SDK or CLI). `image-sdk` maps its `native/` component to domain `image_sdk`, and the optional `Quirewise::ImageIr` target aliases to `image` for dependency accounting.
+The baseline snapshot contains the 25 established public repositories. Repositories onboarded after that snapshot (`av1`, `hevc`, `webp`, `jxl`, `tiff`, `heif`, `pixel`, `ir`, the public SDK `image-sdk`, and the M4 `geometry`, `color`, `unicode`, `shaping`, `font`, `raster`, `layout`, `graphics`, `render` libraries) are registered in the trusted registry with `baseline_package: false`; they do not extend the historical baseline. Their dependency direction is declared in `allowed` (for example `tiff -> ccitt, deflate, jpeg, types`, `heif -> av1, hevc`, optional dialects `image`/`pdf` -> `ir`, `shaping -> unicode`, `render -> graphics`, and `image-sdk` native component -> `image`, `ir`, `pixel`; the codec, pixel and IR repositories have no reverse dependency on Image, PDF, SDK or CLI). For the M4 components, `pdf` may use `font`, `geometry`, `layout`, `shaping`, `unicode`; PDF SDK `pdf_view` may use `color`/`unicode`, `pdf_render` may use `color`/`graphics`, and `pdf_raster` may use `color`/`graphics`/`raster`/`render`. `image-sdk` maps its `native/` component to domain `image_sdk`, and the optional `Quirewise::ImageIr` target aliases to `image` for dependency accounting.
 
-Header checks between a snapshot repository and a non-baseline peer use `peer-exports.json`, a reviewed public exports snapshot keyed by package and commit SHA. If a header used from a peer is absent from that snapshot, the check reports a `MISSING` regression. Refresh the snapshot after peer public headers change:
+Header checks between a snapshot repository and a non-baseline peer use `peer-exports.json`, a reviewed public exports snapshot keyed by package and commit SHA. If a header used from a peer is absent from that snapshot, the check reports a `MISSING` regression. Every registered non-baseline public native package must have a snapshot entry; a missing entry makes the ruleset invalid (`PEER_EXPORTS_INVALID`, exit `2`) instead of silently degrading to a missing-header finding. Refresh affected entries after peer public headers change (a full refresh covers all non-baseline native packages; `--package` preserves the other reviewed entries):
 
 ```sh
 PYTHONPATH=src python3 scripts/refresh_peer_exports.py --root ../../libraries --root ../../products
@@ -141,10 +143,12 @@ PYTHONPATH=src python3 scripts/refresh_peer_exports.py \
 
 The snapshot SHA is recorded in every report and bound by the gate to the pinned tool commit. New peer repositories must be registered and added to this snapshot before they can be used as dependencies.
 
+Registering a reviewed candidate in `ruleset.json`/`peer-exports.json` does not advance the production pins. `runtime-lock.json` and `integration.json` stay at the last published, reviewed main commits; an unpublished candidate is carried in a separate local candidate lock/manifest (never in those production files). `scripts/checkout_integration.py` therefore reports a mismatch with the registered public package set until the candidate commits are merged/published and both lock files and the peer snapshot are refreshed together at the exact merged SHAs.
+
 ### Edit-project, dialect and reviewed-overage locks
 
 - **P19 edit-project contract**: a package in the trusted registry may declare an `edit_project` lock (`pdf` currently locks `pdf-edit-project`). The static job reads the declared public header and top-level `CMakeLists.txt` from the candidate Git commit and verifies the reviewed API names, opt-in CMake option defaulting to `OFF`, `Quirewise::PdfEdit`-style target alias, wire magic/version/header/footer/event sizes/endian marker/max events/max size and stable error-code macros. Any format/API drift fails until both the code and the reviewed `ruleset.json` lock are updated together. Packages without a declared contract pass P19 with `contracts: 0`; the check never executes the candidate binary.
-- **Reviewed overages**: `overage_allowances` records explicit, per-path line/byte caps for the new edit-project and new-product files that intentionally exceed the standard P01 thresholds (for example the PDF edit sources/tests and `image-sdk/native/src/qwi_project.c`). An allowance only raises that path's cap to the reviewed value; unlisted new large files and future growth beyond the cap still fail. The established `baseline.json` remains historical data and is not refreshed automatically; a reviewed per-package baseline refresh (such as adding the `ImageIr` public header to the Image baseline exports) is a separate documented change.
+- **Reviewed overages**: `overage_allowances` records explicit, per-path line/byte caps for the new edit-project and M4 new-product files that intentionally exceed the standard P01 thresholds (for example the PDF edit/flow/paged sources and tests, `image-sdk/native/src/qwi_project.c`, `ir/src/paged.c`, the Geometry/Graphics/PDF SDK sources, and the generated Unicode tables and exhaustive test). An allowance only raises that path's cap to the reviewed value; global thresholds are unchanged, unlisted new large files and future growth beyond the cap still fail. The established `baseline.json` remains historical data and is not refreshed automatically; a reviewed per-package baseline refresh (such as adding the `ImageIr` public header to the Image baseline exports) is a separate documented change.
 - **Optional IR dialect targets**: `audit_engine` recognizes `<target>_ir`/`<target>_edit` targets and ignores self-links; `image` and `pdf` may link `ir` only in their optional dialect paths. IR itself remains a leaf package.
 
 ### Expected transitions (annotations, not exemptions)

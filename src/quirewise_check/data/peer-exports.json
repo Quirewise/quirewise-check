@@ -25,10 +25,11 @@
     },
     "ir": {
       "repo": "quirewise-ir",
-      "sha": "7d16b1da12b2d6447624787eef590e53a4c90a1d",
+      "sha": "018681cd84bdac6244cd5a25049dcad144ba9c2d",
       "exports": [
         "quirewise/ir/binary.h",
         "quirewise/ir/ir.h",
+        "quirewise/ir/paged.h",
         "quirewise/ir/text.h"
       ]
     },
@@ -62,9 +63,73 @@
     },
     "image-sdk": {
       "repo": "quirewise-image-sdk",
-      "sha": "9fca67619174ed94f624aad463fa885c9d9cd879",
+      "sha": "eaa4698821e8e8741c9c31df0322687374c6285d",
       "exports": [
         "quirewise/image_sdk/qwi.h"
+      ]
+    },
+    "color": {
+      "repo": "quirewise-color",
+      "sha": "e49793b74536f37df815f2629582275c936ecbb8",
+      "exports": [
+        "quirewise/color/color.h"
+      ]
+    },
+    "font": {
+      "repo": "quirewise-font",
+      "sha": "c34c48b4d9c9ecec8745f3e5728da91e75c76fb3",
+      "exports": [
+        "quirewise/font/font.h"
+      ]
+    },
+    "geometry": {
+      "repo": "quirewise-geometry",
+      "sha": "02f70849f585cf6903a5ce00d6fe62fab79cabd7",
+      "exports": [
+        "quirewise/geometry/geometry.h"
+      ]
+    },
+    "graphics": {
+      "repo": "quirewise-graphics",
+      "sha": "2957e49647ec6f8fbfbfaef01497a47d51bed79b",
+      "exports": [
+        "quirewise/graphics/display_list.h",
+        "quirewise/graphics/graphics.h"
+      ]
+    },
+    "layout": {
+      "repo": "quirewise-layout",
+      "sha": "b51a41fdb025c42252fe281dc347cd54ee3da15f",
+      "exports": [
+        "quirewise/layout/layout.h"
+      ]
+    },
+    "raster": {
+      "repo": "quirewise-raster",
+      "sha": "19e0ef784ce80fd2e13d530f76d3ec6d64464680",
+      "exports": [
+        "quirewise/raster/raster.h"
+      ]
+    },
+    "render": {
+      "repo": "quirewise-render",
+      "sha": "86f28d5d73997b370241c8249cd05ad3ad8ad7f5",
+      "exports": [
+        "quirewise/render/render.h"
+      ]
+    },
+    "shaping": {
+      "repo": "quirewise-shaping",
+      "sha": "72e3c5bbcce07166d76c4b7511ce5c5c08531aa7",
+      "exports": [
+        "quirewise/shaping/shaping.h"
+      ]
+    },
+    "unicode": {
+      "repo": "quirewise-unicode",
+      "sha": "7c09f761f4a676215bf332571b6bfd03356951d9",
+      "exports": [
+        "quirewise/unicode/unicode.h"
       ]
     }
   }

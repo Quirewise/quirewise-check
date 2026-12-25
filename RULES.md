@@ -6,10 +6,10 @@ The reviewed ruleset is `src/quirewise_check/data/ruleset.json`. Its canonical S
 
 | Rule | Tier | Checker | Enforced | Summary |
 | --- | --- | --- | --- | --- |
-| P01 | mandatory | static | yes | Read tracked Git objects only; UTF-8 and supported modes; 800-line reporting threshold, 1,500-line / 96 KiB hard limits; historical overages may only shrink per path and metric; new or moved paths use the standard limits. With an explicit `--base` the per-path ceiling is `max(threshold, base size)`, so a pure threshold tightening only affects new, moved or grown files; baseline mode (no `--base`) or a reviewed baseline refresh evaluates the whole tree against the new threshold. |
+| P01 | mandatory | static | yes | Read tracked Git objects only; UTF-8 and supported modes; 800-line reporting threshold, 1,500-line / 96 KiB hard limits; historical overages may only shrink per path and metric; new or moved paths use the standard limits unless an explicit reviewed `overage_allowances` cap covers that path. With an explicit `--base` the per-path ceiling is `max(threshold, base size)`, so a pure threshold tightening only affects new, moved or grown files; baseline mode (no `--base`) or a reviewed baseline refresh evaluates the whole tree against the new threshold. |
 | P02 | mandatory | static | yes | Cross-repository/cross-component private headers (`internal/`, `private/`, `src/`); new pairs or increased counts fail; historical pairs may only decrease; tests are excluded. |
 | P03 | mandatory | static | yes | Every cross-domain include must be directly declared by a CMake link on the same domain target; transitive PUBLIC links do not count. |
-| P04 | mandatory | static | yes | Reviewed dependency matrix; no cycles, forbidden directions, directory escapes, inline C inclusion or missing headers used by consumers; lower-level codec repositories must not depend on Image/PDF/SDK/CLI; feature libraries must not depend on products. |
+| P04 | mandatory | static | yes | Reviewed dependency matrix; no cycles, forbidden directions, directory escapes, inline C inclusion or missing headers used by consumers; lower-level codec repositories must not depend on Image/PDF/SDK/CLI; feature libraries must not depend on products. M4 feature edges are directional: `shaping -> unicode`, `render -> graphics`; `pdf` may use `font`, `geometry`, `layout`, `shaping`, `unicode`; PDF SDK components may use `color`, `graphics`, `raster`, `render`, `unicode`. |
 | P05 | mandatory | static | yes (partial coverage) | Duplicate definitions of the existing shared report/status types fail. Handwritten cross-repository prototypes and include-guard collisions are catalogued as follow-up coverage and are not claimed as enforced by this release. |
 | P06 | conditional | release-contract | no | Reserved for future installed-header/CMake-package/dynamic-export release verification. Catalogue-only in this release. |
 | P07 | conditional | cleanliness | yes | Clang 18 diagnostics on tracked C units; new unreachable code, unused functions/variables/labels/values and lost build coverage fail; literal disabled branches and Python review items are reported separately. |
@@ -29,16 +29,23 @@ The reviewed ruleset is `src/quirewise_check/data/ruleset.json`. Its canonical S
 
 `P06` is deliberately listed with `enforced: false`: it is not silently treated as a pass. `P05` advertises its partial coverage explicitly. Rules that are not in `enforced` are not included in the required job rule sets.
 
+### Reviewed overage allowances
+
+`overage_allowances` is the only P01 exception. Each entry is an explicit, reviewed `[lines, bytes]` cap for one path in one package; the effective ceiling is `max(standard limit, base size, allowance)`. Unlisted new large files, other paths and growth past the cap still fail. The M4 entries cover the new standalone libraries (including the generated Unicode tables/tests and the larger Graphics/Geometry/IR sources) and the PDF/PDF SDK files that grew during M4; they do not change the global thresholds. Reviewed caps are pinned by tests and should only change together with evidence of the new sizes.
+
 ## Standalone IR
 
 The independent IR library is outside the historical baseline and the
 product dependency locks. Its trusted profile requires native checks and
 an empty allowed dependency set. P04 verifies the package and target,
-reviewed header set, ABI, text and binary versions and the two tracked
-fixture digests. These are source checks. P08 requires the actual codec,
-interchange, vector, allocation, transaction, C++ and installation tests.
-A missing required test is incomplete. The legacy corpus schema remains
-IR v1 JSON. Registration does not authorize distribution.
+reviewed header set (`binary.h`, `ir.h`, `paged.h`, `text.h`), ABI, text and
+binary versions, the QWP 1.0 paged-format constants (paged ABI, 64-byte
+header, 48-byte page entry, 40-byte resource entry, required base) and the
+two tracked fixture digests. These are source checks. P08 requires the
+actual codec, interchange, vector, allocation, transaction, C++ and
+installation tests. A missing required test is incomplete. The legacy
+corpus schema remains IR v1 JSON. Registration does not authorize
+distribution.
 
 ## Trusted repository profile and phases
 
@@ -157,9 +164,13 @@ The effective mode is resolved from the trusted profile (`corpus_mode`, default 
 
 ## Peer exports for non-baseline repositories
 
-The reviewed baseline covers the 25 established public repositories. New standalone repositories (`av1`, `hevc`, `webp`, `jxl`, `tiff`, `heif`, `pixel`) are registered callers with `baseline_package: false`; they are not added to the historical baseline. Cross-repository header checks against such a peer use `data/peer-exports.json` (`packages.<name>.{repo, sha, exports}`). The snapshot SHA is recorded as `ruleset.peer_exports_sha256`, verified against the pinned tool commit by `gate`, and compared across every job report. Refresh it after peer public headers change with `scripts/refresh_peer_exports.py --root <libraries>`. Registration must also add the package to `allowed` (and to the snapshot); a missing peer header is a `MISSING` regression.
+The reviewed baseline covers the 25 established public repositories. New standalone repositories (`av1`, `hevc`, `webp`, `jxl`, `tiff`, `heif`, `pixel`, `ir`, `image-sdk`, and the M4 `geometry`, `color`, `unicode`, `shaping`, `font`, `raster`, `layout`, `graphics`, `render` libraries) are registered callers with `baseline_package: false`; they are not added to the historical baseline. Cross-repository header checks against such a peer use `data/peer-exports.json` (`packages.<name>.{repo, sha, exports}`). The snapshot SHAs are recorded in reports as `ruleset.peer_exports_sha256`, verified against the pinned tool commit by `gate`, and compared across every job report. Refresh affected entries after peer public headers change with `scripts/refresh_peer_exports.py --root <libraries> --root <products> --package <name>`. Registration must also add the package to `allowed`; every registered non-baseline public native package must have a snapshot entry (missing entries are `PEER_EXPORTS_INVALID`, exit `2`), and a missing peer header is a `MISSING` regression.
 
 `image` is allowed to depend on the registered adapter/codec repositories (`pixel`, `heif`, `webp`, `jxl`, `tiff`, `av1`, `hevc`); `heif` may depend only on `av1`/`hevc`, and newer repositories must not reverse-depend on `image`, `pdf`, `pdf-sdk` or `cli`.
+
+### Candidate pins versus production locks
+
+`data/runtime-lock.json` and `data/integration.json` remain the published, reviewed production pins. An unpublished candidate is recorded in a separate local candidate lock/manifest carried by the governance run and its evidence, never written into the production pin files or emitted as public locks. After candidate commits are published and independently reviewed, both pin files, `peer-exports.json` and any product `sources.lock.json` are refreshed together to the merged SHAs; until then `checkout_integration.py` intentionally reports that integration pins do not match the registered public package set.
 
 ### Expected transitions
 

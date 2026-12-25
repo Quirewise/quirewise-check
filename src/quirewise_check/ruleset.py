@@ -211,6 +211,11 @@ def validate_peer_exports(data, peer_data):
     if unknown:
         raise RulesetError("PEER_EXPORTS_INVALID",
                            "peer exports contain unregistered or baseline packages: %s" % unknown)
+    missing = sorted(name for name in eligible - set(packages)
+                     if registry[name].get("has_native_code"))
+    if missing:
+        raise RulesetError("PEER_EXPORTS_INVALID",
+                           "peer exports snapshot is missing registered non-baseline public native packages: %s" % missing)
     for name, entry in packages.items():
         if not isinstance(entry, dict):
             raise RulesetError("PEER_EXPORTS_INVALID", "peer entry %s is not an object" % name)

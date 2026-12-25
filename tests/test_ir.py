@@ -25,13 +25,20 @@ class StandaloneIr(unittest.TestCase):
             b'#define QWIR_VERSION_STRING "0.1.0"\n#define QWIR_ABI_VERSION 1u\n'
             b'#define QWIR_VERSION_MAJOR 0\n#define QWIR_VERSION_MINOR 1\n#define QWIR_VERSION_PATCH 0\n',
             b"#define QWIR_BINARY_MAJOR 0u\n#define QWIR_BINARY_MINOR 1u\n",
+            b"#define QWIR_PAGED_FORMAT_MAJOR 1u\n#define QWIR_PAGED_FORMAT_MINOR 0u\n"
+            b"#define QWIR_PAGED_ABI_VERSION 1u\n#define QWIR_PAGED_HEADER_SIZE 64u\n"
+            b"#define QWIR_PAGED_PAGE_ENTRY_SIZE 48u\n"
+            b"#define QWIR_PAGED_RESOURCE_ENTRY_SIZE 40u\n"
+            b"#define QWIR_PAGED_REQUIRED_BASE 0x00000001u\n",
             text, wire]))
 
     def test_plan_and_legacy_schema(self):
         plan = run_plan("ir", "merge")
         self.assertEqual(plan["required_jobs"], ["static", "cleanliness", "runtime"])
         self.assertEqual(plan["profile"]["protocol"]["qwb"], "0.1")
+        self.assertEqual(plan["profile"]["protocol"]["qwp"], "1.0")
         self.assertEqual(DEFAULT_SCHEMA_FILES["ir"], "ir-v1.schema.json")
+        self.assertIn("quirewise/ir/paged.h", self.rules.peer_exports["ir"])
         self.assertEqual(runtime.dependencies("ir", self.policy), set())
         for package in ("cli", "core", "pdf", "pdf-sdk", "image"):
             if package == "core":
@@ -67,6 +74,14 @@ class StandaloneIr(unittest.TestCase):
             ("CMakeLists.txt", b"0.1.0", b"0.2.0"),
             ("include/quirewise/ir/ir.h", b"1u", b"2u"),
             ("include/quirewise/ir/binary.h", b"1u", b"2u"),
+            ("include/quirewise/ir/paged.h", b"QWIR_PAGED_FORMAT_MAJOR 1u",
+             b"QWIR_PAGED_FORMAT_MAJOR 2u"),
+            ("include/quirewise/ir/paged.h", b"QWIR_PAGED_ABI_VERSION 1u",
+             b"QWIR_PAGED_ABI_VERSION 2u"),
+            ("include/quirewise/ir/paged.h", b"QWIR_PAGED_HEADER_SIZE 64u",
+             b"QWIR_PAGED_HEADER_SIZE 60u"),
+            ("include/quirewise/ir/paged.h", b"QWIR_PAGED_REQUIRED_BASE 0x00000001u",
+             b"QWIR_PAGED_REQUIRED_BASE 0x00000002u"),
             ("tests/vectors/minimal.qwir", b"0.1", b"0.2"),
             ("tests/vectors/minimal.qwb", b"BIN", b"BAD"),
             ("tests/vectors/minimal.qwb", b"\x01", b"\x02"),
