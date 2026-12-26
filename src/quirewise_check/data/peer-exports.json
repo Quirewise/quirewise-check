@@ -63,7 +63,7 @@
     },
     "image-sdk": {
       "repo": "quirewise-image-sdk",
-      "sha": "9fca67619174ed94f624aad463fa885c9d9cd879",
+      "sha": "0c3d3826f7745155c330af159e22653e2258e5b1",
       "exports": [
         "quirewise/image_sdk/qwi.h"
       ]
