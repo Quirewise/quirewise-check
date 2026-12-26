@@ -67,7 +67,11 @@ class RulesetAndConfig(unittest.TestCase):
         self.assertIn("qw_pdf_edit_open_project", contract["api"])
         self.assertIn("pdf/edit_project_bad_magic", contract["error_codes"].values())
         self.assertEqual(RULESET.policy()["overage_allowances"]["image-sdk"]["native/src/qwi_project.c"], [1863, 78374])
-        self.assertEqual(RULESET.policy()["overage_allowances"]["pdf"]["src/pdf_edit.c"], [4179, 169761])
+        self.assertEqual(RULESET.policy()["overage_allowances"]["pdf"]["src/pdf_edit.c"], [4185, 170227])
+        self.assertEqual(RULESET.policy()["overage_allowances"]["pdf"]["tests/pdf_write_test.c"], [4266, 170040])
+        self.assertEqual(RULESET.policy()["overage_allowances"]["unicode"]["src/unicode.c"], [28396, 1762117])
+        self.assertEqual(RULESET.policy()["overage_allowances"]["ir"]["src/paged.c"], [1584, 60449])
+        self.assertEqual(RULESET.policy()["overage_allowances"]["pdf-sdk"]["render/src/pdf_render.c"], [1539, 66508])
         self.assertEqual(RULESET.baseline["image"]["sha"], "1f0f155588a0e5f9db6ee516b5343186c041014c")
 
     def test_invalid_edit_contract_or_allowance_rejected(self):
@@ -97,6 +101,56 @@ class RulesetAndConfig(unittest.TestCase):
         self.assertFalse(RULESET.repositories["heif"]["baseline_package"])
         transitions = RULESET.data.get("expected_transitions", [])
         self.assertEqual(transitions, [])
+
+    def test_m4_libraries_registered_as_non_baseline_peers(self):
+        expected = {
+            "geometry": [],
+            "color": [],
+            "unicode": [],
+            "shaping": ["unicode"],
+            "font": [],
+            "raster": [],
+            "layout": [],
+            "graphics": [],
+            "render": ["graphics"],
+        }
+        for name, dependencies in expected.items():
+            profile = RULESET.repositories[name]
+            self.assertEqual(profile["repo"], "quirewise-" + name)
+            self.assertEqual(profile["product_type"], "library")
+            self.assertEqual(profile["visibility"], "public")
+            self.assertTrue(profile["has_native_code"])
+            self.assertFalse(profile["baseline_package"])
+            self.assertTrue(profile["public_context"])
+            self.assertEqual(RULESET.allowed[name], dependencies)
+            self.assertNotIn(name, RULESET.baseline)
+            self.assertIn(name, RULESET.peer_exports)
+            for product in ("pdf", "pdf-sdk", "image", "image-sdk", "cli"):
+                self.assertNotIn(product, RULESET.allowed[name])
+        self.assertEqual(RULESET.peer_exports["unicode"], ["quirewise/unicode/unicode.h"])
+        self.assertEqual(RULESET.peer_exports["graphics"],
+                         ["quirewise/graphics/display_list.h", "quirewise/graphics/graphics.h"])
+        self.assertEqual(set(RULESET.allowed["pdf"]), {
+            "ccitt", "core", "crypto", "deflate", "font", "geometry", "ir", "jbig2",
+            "jp2", "jpeg", "layout", "png", "shaping", "types", "unicode"})
+        self.assertEqual(set(RULESET.allowed["pdf_view"]),
+                         {"color", "core", "pdf", "types", "unicode"})
+        self.assertEqual(set(RULESET.allowed["pdf_render"]),
+                         {"color", "core", "graphics", "pdf", "pdf_view", "types"})
+        self.assertEqual(set(RULESET.allowed["pdf_raster"]), {
+            "color", "core", "graphics", "jbig2", "jp2", "jpeg", "pdf", "pdf_render",
+            "pdf_view", "raster", "render", "types"})
+        for forbidden in ("render", "graphics", "raster", "color"):
+            self.assertNotIn(forbidden, RULESET.allowed["pdf"])
+
+    def test_peer_exports_must_cover_every_non_baseline_public_package(self):
+        import copy
+        from quirewise_check.ruleset import RulesetError, validate_peer_exports
+        data = copy.deepcopy(RULESET.peer_exports_data)
+        data["packages"].pop("geometry")
+        with self.assertRaisesRegex(RulesetError,
+                                    "missing registered non-baseline public native packages"):
+            validate_peer_exports(RULESET.data, data)
 
     def test_default_optional_configuration(self):
         result = resolve_config(None, RULESET, "types", "merge")

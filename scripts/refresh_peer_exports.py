@@ -42,11 +42,13 @@ def main(argv=None):
     eligible = sorted(
         name for name, profile in ruleset.repositories.items()
         if not profile.get("baseline_package") and profile.get("visibility") == "public"
+        and profile.get("has_native_code")
     )
     if args.package:
         unknown = sorted(set(args.package) - set(eligible))
         if unknown:
-            raise SystemExit("not an eligible non-baseline public package: " + ", ".join(unknown))
+            raise SystemExit("not an eligible non-baseline public native package: "
+                             + ", ".join(unknown))
         package_list = sorted(set(args.package))
     else:
         package_list = eligible
