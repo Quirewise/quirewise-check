@@ -168,6 +168,34 @@ The reviewed baseline covers the 25 established public repositories. New standal
 
 `image` is allowed to depend on the registered adapter/codec repositories (`pixel`, `heif`, `webp`, `jxl`, `tiff`, `av1`, `hevc`); `heif` may depend only on `av1`/`hevc`, and newer repositories must not reverse-depend on `image`, `pdf`, `pdf-sdk` or `cli`.
 
+### M5 migration dependencies (ruleset 2026.12.26.2)
+
+The reviewed M5 graph recognizes exact exported targets in the static
+dependency scan: `quirewise-migrate` belongs to `cli`;
+`quirewise_txt_m5` and `quirewise_txt_m5_ir` belong only to `txt`; and
+`quirewise_xps_qwir` belongs only to `xps`. Their direct CMake links are
+attributed to those owning domains rather than being ignored. The aliases
+`TxtM5`, `TxtM5Ir` and `XpsQwir` (and their raw CMake target spellings)
+resolve to `txt` and `xps`. A similarly named target in another domain is not
+recognized.
+
+The allowed matrix now includes the reviewed M5 edges: `cli` may depend on
+`ir`; `txt` may depend on `font`, `ir`, `layout`, `shaping` and `unicode`; and
+`xps` may depend on `font`, `graphics` and `ir`. The TXT baseline snapshot is
+refreshed to candidate `3eb13e759faaf5d93696cde3619f6eb32b8f11e8` (75→84
+files); it adds installed public `quirewise/txt/m5_encoding.h` and
+`quirewise/txt/m5_text_ir.h` to the exports and records the new optional
+source, links and sizes in the reviewed baseline. The XPS baseline is
+refreshed to `0d0ae0eeebe7bcb771b72b32d84170bd244b6521` so consumers may use
+the installed public `quirewise/xps/xps_ir.h` export recorded by the XPS
+export/glyph candidate. All added TXT/XPS links and uses stay inside the
+reviewed allowed matrix; existing baseline entries are unchanged.
+This is a local M5 candidate ruleset update; it does not change
+`runtime-lock.json`, `integration.json`, publication pins, or old ruleset
+replay. The previous ruleset `2026.12.26.1` remains reproducible from its
+commit/archive. Consumers must review and publish the candidate alongside
+the library changes before refreshing production locks.
+
 ### Candidate pins versus production locks
 
 `data/runtime-lock.json` and `data/integration.json` remain the published, reviewed production pins. An unpublished candidate is recorded in a separate local candidate lock/manifest carried by the governance run and its evidence, never written into the production pin files or emitted as public locks. After candidate commits are published and independently reviewed, both pin files, `peer-exports.json` and any product `sources.lock.json` are refreshed together to the merged SHAs; until then `checkout_integration.py` intentionally reports that integration pins do not match the registered public package set.

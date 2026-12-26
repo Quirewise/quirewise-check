@@ -82,6 +82,12 @@ def links(text, domain, policy):
                     "quirewise_" + domain + "_edit",
                     "quirewise" if domain == "cli" else "",
                     "quirewise_office_extras_impl" if domain == "office" else ""}
+        if domain == "cli":
+            accepted.add("quirewise-migrate")
+        elif domain == "txt":
+            accepted.update(("quirewise_txt_m5", "quirewise_txt_m5_ir"))
+        elif domain == "xps":
+            accepted.add("quirewise_xps_qwir")
         if target not in accepted:
             continue
         for name in re.findall(r'\b(?:Quirewise::|quirewise_)(\w+)', args):

@@ -69,6 +69,45 @@ class Audit(unittest.TestCase):
             "target_link_libraries(quirewise_heif_static PRIVATE Quirewise::av1 Quirewise::HevcStatic)",
             "heif", POLICY)), ["av1", "hevc"])
 
+    def test_m5_targets_are_exact_and_aliased(self):
+        def linked(text, domain):
+            return set(engine.links(text, domain, POLICY))
+
+        self.assertEqual(linked(
+            "target_link_libraries(quirewise-migrate PRIVATE Quirewise::Core Quirewise::Ir)",
+            "cli"), {"core", "ir"})
+        self.assertEqual(linked(
+            "target_link_libraries(quirewise_txt_m5_ir PUBLIC Quirewise::Ir "
+            "Quirewise::Layout Quirewise::Shaping Quirewise::Font Quirewise::Unicode)",
+            "txt"), {"ir", "layout", "shaping", "font", "unicode"})
+        self.assertEqual(linked(
+            "target_link_libraries(quirewise_xps_qwir PUBLIC Quirewise::Graphics "
+            "Quirewise::Font Quirewise::Ir Quirewise::Core)",
+            "xps"), {"graphics", "font", "ir", "core"})
+        self.assertEqual(linked(
+            "target_link_libraries(quirewise_txt_m5 PUBLIC Quirewise::Font)",
+            "txt"), {"font"})
+        # The exported aliases and raw target spellings map to their owners.
+        self.assertEqual(linked(
+            "target_link_libraries(quirewise-migrate PRIVATE Quirewise::TxtM5Ir "
+            "Quirewise::XpsQwir)", "cli"), {"txt", "xps"})
+        self.assertEqual(linked(
+            "target_link_libraries(quirewise_txt_m5_ir PUBLIC quirewise_ir)",
+            "txt"), {"ir"})
+        self.assertEqual(linked(
+            "target_link_libraries(quirewise_xps_qwir PUBLIC quirewise_graphics)",
+            "xps"), {"graphics"})
+        # Similarly named targets in other domains are not recognized or granted.
+        self.assertEqual(linked(
+            "target_link_libraries(quirewise_media_m5_ir PRIVATE Quirewise::Ir)",
+            "media"), set())
+        self.assertEqual(linked(
+            "target_link_libraries(quirewise_office_qwir PRIVATE Quirewise::Ir)",
+            "office"), set())
+        self.assertEqual(linked(
+            "target_link_libraries(quirewise-migrate PRIVATE Quirewise::Ir)",
+            "txt"), set())
+
     def test_new_repo_peer_exports(self):
         heif = repo("heif", **{
             "src/codec.c": '#include <quirewise/av1/av1.h>\n#include <quirewise/hevc/hevc.h>\n',
