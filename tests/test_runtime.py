@@ -19,7 +19,8 @@ from quirewise_check.runtime import (
 RULESET = load_ruleset()
 POLICY = RULESET.policy()
 PACKAGES, CALLERS = audit_engine.packages(POLICY)
-LOCKED = set(PACKAGES) | {"av1", "heif", "hevc", "jxl", "pixel", "tiff", "webp", "ir", "image-sdk"}
+ENGINES = {"color", "font", "geometry", "graphics", "layout", "raster", "render", "shaping", "unicode"}
+LOCKED = ENGINES | set(PACKAGES) | {"av1", "heif", "hevc", "jxl", "pixel", "tiff", "webp", "ir", "image-sdk"}
 
 try:
     import xml.etree.ElementTree as _ET
@@ -46,6 +47,9 @@ HWPX = hwpx_bytes()
 class RuntimeAudit(unittest.TestCase):
     def test_closure(self):
         self.assertEqual(set(LOCK), LOCKED)
+        self.assertEqual(dependencies("render", POLICY, LOCK), {"graphics"})
+        self.assertEqual(dependencies("shaping", POLICY, LOCK), {"unicode"})
+        self.assertLessEqual(ENGINES, dependencies("pdf-sdk", POLICY, LOCK))
         for name in CALLERS:
             deps = dependencies(name, POLICY, LOCK)
             self.assertNotIn(name, deps)
