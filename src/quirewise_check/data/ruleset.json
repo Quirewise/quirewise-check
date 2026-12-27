@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "name": "quirewise-check-ruleset",
-  "version": "2026.12.26.1",
+  "version": "2026.12.26.2",
   "description": "Quirewise merge, release and dependency upgrade checks for the published libraries, SDK and command line tools.",
   "phases": [
     "merge",
@@ -26,7 +26,13 @@
     "pdfraster": "pdf_raster",
     "hevcstatic": "hevc",
     "heifstatic": "heif",
-    "imageir": "image"
+    "imageir": "image",
+    "txtm5ir": "txt",
+    "xpsqwir": "xps",
+    "txtm5": "txt",
+    "txt_m5": "txt",
+    "txt_m5_ir": "txt",
+    "xps_qwir": "xps"
   },
   "allowed": {
     "types": [],
@@ -72,8 +78,13 @@
       "types"
     ],
     "txt": [
-      "core",
       "charset",
+      "core",
+      "font",
+      "ir",
+      "layout",
+      "shaping",
+      "unicode",
       "types"
     ],
     "data": [
@@ -188,6 +199,9 @@
     ],
     "xps": [
       "core",
+      "font",
+      "graphics",
+      "ir",
       "types"
     ],
     "cli": [
@@ -196,6 +210,7 @@
       "data",
       "ebook",
       "image",
+      "ir",
       "media",
       "office",
       "page",
