@@ -63,7 +63,7 @@
     },
     "image-sdk": {
       "repo": "quirewise-image-sdk",
-      "sha": "ef9711536c3d1b6f884e455e291a423808a2e3ca",
+      "sha": "d81c06d778adf75465dfa6700e537e978f862862",
       "exports": [
         "quirewise/image_sdk/qwi.h"
       ]
@@ -120,7 +120,7 @@
     },
     "shaping": {
       "repo": "quirewise-shaping",
-      "sha": "0c51e1cc650d7cde9230def9f518297c1facdcff",
+      "sha": "5639d51be90b4c3a0b7dcd96dec10551a241a8c3",
       "exports": [
         "quirewise/shaping/shaping.h"
       ]
