@@ -63,7 +63,7 @@
     },
     "image-sdk": {
       "repo": "quirewise-image-sdk",
-      "sha": "0c3d3826f7745155c330af159e22653e2258e5b1",
+      "sha": "6289bce22951861db284a472eb1e14ce9c21494c",
       "exports": [
         "quirewise/image_sdk/qwi.h"
       ]
@@ -113,7 +113,7 @@
     },
     "render": {
       "repo": "quirewise-render",
-      "sha": "f7e20f977dcd7e14018d7b254e9eab86bfce7fd9",
+      "sha": "44373efe716c300105f2cf76320e6b3bc069d358",
       "exports": [
         "quirewise/render/render.h"
       ]
