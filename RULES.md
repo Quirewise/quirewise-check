@@ -186,7 +186,7 @@ refreshed to candidate `3eb13e759faaf5d93696cde3619f6eb32b8f11e8` (75→84
 files); it adds installed public `quirewise/txt/m5_encoding.h` and
 `quirewise/txt/m5_text_ir.h` to the exports and records the new optional
 source, links and sizes in the reviewed baseline. The XPS baseline is
-refreshed to `0d0ae0eeebe7bcb771b72b32d84170bd244b6521` so consumers may use
+refreshed to `f78647685b09e26e96a6a14c280e7c8ad52d941f` so consumers may use
 the installed public `quirewise/xps/xps_ir.h` export recorded by the XPS
 export/glyph candidate. All added TXT/XPS links and uses stay inside the
 reviewed allowed matrix; existing baseline entries are unchanged.

@@ -5781,7 +5781,7 @@
     "sha": "b318ff2ef520de2bb0e85003444393c686a3270c"
   },
   "xps": {
-    "sha": "0d0ae0eeebe7bcb771b72b32d84170bd244b6521",
+    "sha": "f78647685b09e26e96a6a14c280e7c8ad52d941f",
     "files": 16,
     "large": {
       "src/xps_ir_import.c": [
@@ -5793,8 +5793,8 @@
         42122
       ],
       "tests/xps_render_consumer.c": [
-        1236,
-        54441
+        1275,
+        56491
       ]
     },
     "exports": [
