@@ -49,7 +49,7 @@
     },
     "tiff": {
       "repo": "quirewise-tiff",
-      "sha": "811337da5767d7d2cf441f7e79d70ca72d37fd50",
+      "sha": "e1c78338c24137a17e4f3e25f3c5cb69e7361983",
       "exports": [
         "quirewise/tiff/tiff.h"
       ]
