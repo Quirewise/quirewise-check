@@ -56,7 +56,7 @@
     },
     "webp": {
       "repo": "quirewise-webp",
-      "sha": "c3d19856b5864f80e86745601f98cb17d4ed380b",
+      "sha": "6c8610cc0d168d83449285807c518b726917316b",
       "exports": [
         "quirewise/webp/webp.h"
       ]
