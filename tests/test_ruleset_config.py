@@ -92,8 +92,14 @@ class RulesetAndConfig(unittest.TestCase):
     def test_image_adapter_dependencies_and_reverse_boundaries(self):
         for dep in ("pixel", "heif", "webp", "jxl", "tiff", "av1", "hevc"):
             self.assertIn(dep, RULESET.allowed["image"], dep)
+        # ALG2/ALG3: the optional Vision scan backend is an allowed Image
+        # dependency (QUIREWISE_IMAGE_SCAN_BACKEND=Vision only); Vision must
+        # never depend back on Image or any product.
+        self.assertIn("vision", RULESET.allowed["image"])
         for forbidden in ("image", "pdf", "pdf-sdk", "cli", "office", "page"):
             self.assertNotIn(forbidden, RULESET.allowed["pixel"], forbidden)
+        for forbidden in ("image", "image-sdk", "pdf", "pdf-sdk", "cli"):
+            self.assertNotIn(forbidden, RULESET.allowed["vision"], forbidden)
         self.assertEqual(RULESET.allowed["heif"], ["av1", "hevc"])
         self.assertEqual(RULESET.allowed["av1"], [])
         self.assertEqual(RULESET.allowed["hevc"], [])
@@ -131,8 +137,9 @@ class RulesetAndConfig(unittest.TestCase):
         self.assertEqual(RULESET.peer_exports["graphics"],
                          ["quirewise/graphics/display_list.h", "quirewise/graphics/graphics.h"])
         self.assertEqual(set(RULESET.allowed["pdf"]), {
-            "ccitt", "core", "crypto", "deflate", "font", "geometry", "ir", "jbig2",
-            "jp2", "jpeg", "layout", "png", "shaping", "types", "unicode"})
+            "ccitt", "core", "crypto", "deflate", "font", "geometry", "imgproc",
+            "ir", "jbig2", "jp2", "jpeg", "layout", "png", "shaping", "types",
+            "unicode", "vision"})
         self.assertEqual(set(RULESET.allowed["pdf_view"]),
                          {"color", "core", "pdf", "types", "unicode"})
         self.assertEqual(set(RULESET.allowed["pdf_render"]),

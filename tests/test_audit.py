@@ -108,6 +108,15 @@ class Audit(unittest.TestCase):
             "target_link_libraries(quirewise-migrate PRIVATE Quirewise::Ir)",
             "txt"), set())
 
+    def test_pdf_edit_target_aliases_to_pdf(self):
+        def linked(text, domain):
+            return set(engine.links(text, domain, POLICY))
+
+        self.assertEqual(engine.alias("PdfEdit", POLICY), "pdf")
+        self.assertEqual(linked(
+            "target_link_libraries(quirewise_pdf_view PRIVATE Quirewise::PdfEdit)",
+            "pdf_view"), {"pdf"})
+
     def test_new_repo_peer_exports(self):
         heif = repo("heif", **{
             "src/codec.c": '#include <quirewise/av1/av1.h>\n#include <quirewise/hevc/hevc.h>\n',

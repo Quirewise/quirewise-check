@@ -1154,9 +1154,17 @@
       ]
     },
     "exports": [
+      "quirewise/image/adapter.h",
+      "quirewise/image/apng_write.h",
+      "quirewise/image/build.h",
+      "quirewise/image/edit.h",
+      "quirewise/image/metadata.h",
       "quirewise/image/image.h",
       "quirewise/image/image_ir.h",
-      "quirewise/image/pixels.h"
+      "quirewise/image/pixels.h",
+      "quirewise/image/precision.h",
+      "quirewise/image/scan.h",
+      "quirewise/image/transform.h"
     ],
     "domains": {
       "image": {
@@ -4084,6 +4092,7 @@
     "exports": [
       "quirewise/pdf/internal/pdf_internal.h",
       "quirewise/pdf/pdf.h",
+      "quirewise/pdf/pdf_edit.h",
       "quirewise/pdf/pdf_font_render.h",
       "quirewise/pdf/pdf_layout.h",
       "quirewise/pdf/pdf_layout_extract.h",
@@ -4857,13 +4866,18 @@
       },
       "pdf_view": {
         "links": [
+          "color",
           "core",
           "pdf",
-          "types"
+          "types",
+          "unicode"
         ],
         "uses": [
+          "quirewise/color/color.h",
           "quirewise/core/core.h",
+          "quirewise/core/report.h",
           "quirewise/pdf/pdf.h",
+          "quirewise/pdf/pdf_edit.h",
           "quirewise/pdf/pdf_font_render.h",
           "quirewise/pdf/pdf_layout.h",
           "quirewise/pdf/pdf_layout_extract.h",
@@ -4871,7 +4885,8 @@
           "quirewise/pdf/pdf_page_analysis.h",
           "quirewise/pdf/pdf_reading_order.h",
           "quirewise/pdf/pdf_semantic.h",
-          "quirewise/types/status.h"
+          "quirewise/types/status.h",
+          "quirewise/unicode/unicode.h"
         ]
       }
     },
@@ -4879,6 +4894,7 @@
       "quirewise/pdf_raster/pdf_raster.h",
       "quirewise/pdf_render/pdf_render.h",
       "quirewise/pdf_view/pdf_view.h",
+      "quirewise/pdf_view/pdf_view_edit.h",
       "quirewise/pdf_view/pdf_view_layout.h",
       "quirewise/pdf_view/pdf_view_semantic.h",
       "quirewise/qwv.h"
