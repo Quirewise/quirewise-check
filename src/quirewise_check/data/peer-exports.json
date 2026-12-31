@@ -64,7 +64,7 @@
     },
     "image-sdk": {
       "repo": "quirewise-image-sdk",
-      "sha": "256dd9ed52a6c165a6d6b309b7c3f61dddf5553f",
+      "sha": "e218d6950cf6551d696a6e626fe2b0dc529287fc",
       "exports": [
         "quirewise/image_sdk/qwi.h",
         "quirewise/image_sdk/qwi_browse.h",
@@ -145,7 +145,7 @@
     },
     "vision": {
       "repo": "quirewise-vision",
-      "sha": "6bb92110d7b045236f50c69e4c85778755f18af1",
+      "sha": "173cf2df7ffce39729b5f3c1a3ef82e2cd180252",
       "exports": [
         "quirewise/vision/vision.h"
       ]
