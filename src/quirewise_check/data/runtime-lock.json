@@ -16,7 +16,7 @@
   "graphics": "2c0b1d841c35046cfd42c9c161a42f5db35a509b",
   "heif": "47370dbe1733620dabb00cda9144ad5e95a6a5e8",
   "hevc": "db93472a762d7b093832b3555a1fe4857c72b8b4",
-  "image": "a6347592f4a5be14c5e089dfc5fe14c188eccce9",
+  "image": "3fc80a2418b4e5a4a2591a1056153390cd0dad4a",
   "image-sdk": "b34905d94a5a38f36429516c8a6f565f62548381",
   "ir": "b78748641a7a33cbb0f5fff334f1e35a8b4ac0e8",
   "jbig2": "2a4b52069de3e71eb866134a09f1f565996831ef",
@@ -29,7 +29,7 @@
   "office": "ac4e6346f4f2761d8b146fbb17b897978addefd2",
   "page": "1109df564943d4301880b566bb4a32c3a75af577",
   "pdf": "4a1fb410ec2640ad4c7d1b9d07a0abfc28dd70c7",
-  "pdf-sdk": "e0ddaa4853a6c9a48a269b19a427eee4866dcb20",
+  "pdf-sdk": "beb794e9d1f22bf03d5d1d99160b8d43e82a18db",
   "pixel": "11d467f44d102b20f173fac3689c90570ce5b5ab",
   "png": "5b3f5842ee16d8663d4828731445c9951c340df9",
   "raster": "cdad0cc648811edaa0e65a118507f397e784b9aa",
@@ -42,6 +42,6 @@
   "vector": "2f717cb58c28d3f3e6778de477054056c8dccee3",
   "webp": "d86589098ffbd2f8dc97039a0ebdeb8c031239f2",
   "xps": "3e83ea5eac777009371838a7497491fb2bce6d4f",
-  "imgproc": "7acb6dbd70027b853027646eb1164714885afc01",
-  "vision": "26560d4b2cde510edde93b20b5c18c75be0093c7"
+  "imgproc": "62658fb2f362f56a8aaf674deebf98e0bd508571",
+  "vision": "6bb92110d7b045236f50c69e4c85778755f18af1"
 }

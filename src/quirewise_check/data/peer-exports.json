@@ -137,14 +137,14 @@
     },
     "imgproc": {
       "repo": "quirewise-imgproc",
-      "sha": "7acb6dbd70027b853027646eb1164714885afc01",
+      "sha": "62658fb2f362f56a8aaf674deebf98e0bd508571",
       "exports": [
         "quirewise/imgproc/imgproc.h"
       ]
     },
     "vision": {
       "repo": "quirewise-vision",
-      "sha": "26560d4b2cde510edde93b20b5c18c75be0093c7",
+      "sha": "6bb92110d7b045236f50c69e4c85778755f18af1",
       "exports": [
         "quirewise/vision/vision.h"
       ]
