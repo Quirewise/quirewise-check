@@ -242,9 +242,14 @@ def verdict(result, leaks, errors):
 
 def install_providers(root, deps, options):
     scratch = root.parent
-    # HEIF and its providers export installed CMake packages.
+    # Install the small public dependency packages that some libraries resolve
+    # with find_package() instead of QUIREWISE_*_SOURCE_DIR.  This also lets a
+    # merge-base revision (which may predate source-dir support) configure in
+    # the cleanliness comparison.  Dependencies are installed in order:
+    # HEIF needs AV1/HEVC; Vision needs ImgProc; ImgProc needs Pixel, Geometry
+    # and Color.
     prefix = scratch / 'prefix'
-    for dep in ('av1', 'hevc', 'heif'):
+    for dep in ('pixel', 'geometry', 'color', 'imgproc', 'vision', 'av1', 'hevc', 'heif'):
         if dep not in deps:
             continue
         dep_build = scratch / ('build-' + dep)
