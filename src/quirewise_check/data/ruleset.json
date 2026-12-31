@@ -24,6 +24,7 @@
     "pdfview": "pdf_view",
     "pdfrender": "pdf_render",
     "pdfraster": "pdf_raster",
+    "pdfedit": "pdf",
     "hevcstatic": "hevc",
     "heifstatic": "heif",
     "imageir": "image",
@@ -100,6 +101,7 @@
       "deflate",
       "heif",
       "hevc",
+      "imgproc",
       "ir",
       "jp2",
       "jpeg",
@@ -109,6 +111,7 @@
       "png",
       "tiff",
       "types",
+      "vision",
       "webp"
     ],
     "pdf": [
@@ -118,6 +121,7 @@
       "deflate",
       "font",
       "geometry",
+      "imgproc",
       "ir",
       "jbig2",
       "jp2",
@@ -126,7 +130,8 @@
       "png",
       "shaping",
       "types",
-      "unicode"
+      "unicode",
+      "vision"
     ],
     "pdf_view": [
       "color",
@@ -258,6 +263,18 @@
     "graphics": [],
     "render": [
       "graphics"
+    ],
+    "imgproc": [
+      "color",
+      "geometry",
+      "pixel"
+    ],
+    "vision": [
+      "core",
+      "geometry",
+      "imgproc",
+      "pixel",
+      "types"
     ]
   },
   "external": [
@@ -687,6 +704,22 @@
       "baseline_package": false,
       "public_context": true,
       "release_abi_required": true
+    },
+    "imgproc": {
+      "repo": "quirewise-imgproc",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true
+    },
+    "vision": {
+      "repo": "quirewise-vision",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true
     }
   },
   "peer_exports": "peer-exports.json",
