@@ -20,7 +20,7 @@ RULESET = load_ruleset()
 POLICY = RULESET.policy()
 PACKAGES, CALLERS = audit_engine.packages(POLICY)
 ENGINES = {"color", "font", "geometry", "graphics", "layout", "raster", "render", "shaping", "unicode"}
-LOCKED = ENGINES | set(PACKAGES) | {"av1", "heif", "hevc", "jxl", "pixel", "tiff", "webp", "ir", "image-sdk"}
+LOCKED = ENGINES | set(PACKAGES) | {"av1", "heif", "hevc", "jxl", "pixel", "tiff", "webp", "ir", "image-sdk", "imgproc", "vision"}
 
 try:
     import xml.etree.ElementTree as _ET

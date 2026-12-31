@@ -42,7 +42,7 @@
     },
     "pixel": {
       "repo": "quirewise-pixel",
-      "sha": "81e3ea707f1cc1059b8e23f7252007c0b3328366",
+      "sha": "11d467f44d102b20f173fac3689c90570ce5b5ab",
       "exports": [
         "quirewise/pixel/native.h",
         "quirewise/pixel/pixel.h"
@@ -50,14 +50,14 @@
     },
     "tiff": {
       "repo": "quirewise-tiff",
-      "sha": "d31f15bcba0dd4f18f33d81c5afb79e3347ed692",
+      "sha": "00dfdbdeb75c53e54f3d9eb5a9dd275d01685b26",
       "exports": [
         "quirewise/tiff/tiff.h"
       ]
     },
     "webp": {
       "repo": "quirewise-webp",
-      "sha": "4f53e51915660810c260bb45e56de4951f6e02ef",
+      "sha": "d86589098ffbd2f8dc97039a0ebdeb8c031239f2",
       "exports": [
         "quirewise/webp/webp.h"
       ]
@@ -73,7 +73,7 @@
     },
     "color": {
       "repo": "quirewise-color",
-      "sha": "d8cdef55dea352dc818da0cacf592d32da84f3d0",
+      "sha": "e8277acf920c2d9338c2bcaac8fbfaa813d040fe",
       "exports": [
         "quirewise/color/color.h"
       ]
@@ -137,14 +137,14 @@
     },
     "imgproc": {
       "repo": "quirewise-imgproc",
-      "sha": "c927d427d303e30296761e97f85aa0a3fcf231ab",
+      "sha": "7acb6dbd70027b853027646eb1164714885afc01",
       "exports": [
         "quirewise/imgproc/imgproc.h"
       ]
     },
     "vision": {
       "repo": "quirewise-vision",
-      "sha": "4abdb554ef2bb40bd40cb1272d67ea9e7c4762ef",
+      "sha": "26560d4b2cde510edde93b20b5c18c75be0093c7",
       "exports": [
         "quirewise/vision/vision.h"
       ]
