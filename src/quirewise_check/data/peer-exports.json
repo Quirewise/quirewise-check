@@ -174,21 +174,21 @@
     },
     "pnm": {
       "repo": "quirewise-pnm",
-      "sha": "5fcf6af6cd24aac1205b35de8e3172e77e96ca32",
+      "sha": "2fc7eb9a558a41456e539856b2ff96c46909ff1e",
       "exports": [
         "quirewise/pnm/pnm.h"
       ]
     },
     "qoi": {
       "repo": "quirewise-qoi",
-      "sha": "f520277e3335ddf5e4251a1b31abc537dcca5264",
+      "sha": "48db67e1670455c87cf949435a6e2d66b8c76639",
       "exports": [
         "quirewise/qoi/qoi.h"
       ]
     },
     "tga": {
       "repo": "quirewise-tga",
-      "sha": "bd6e67fe04160b32e98cd2947c0ec4292703dd58",
+      "sha": "2f466d99754f2071962a1888233d07f43acac6d4",
       "exports": [
         "quirewise/tga/tga.h"
       ]
