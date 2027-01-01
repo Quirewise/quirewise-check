@@ -195,7 +195,7 @@
     },
     "gif": {
       "repo": "quirewise-gif",
-      "sha": "9ab1591117a848f36445fac099d179b4848b0241",
+      "sha": "d89add3284f9910db3768a14a0fc5d67b07f5177",
       "exports": [
         "quirewise/gif/gif.h",
         "quirewise/gif/gif_meta.h"
