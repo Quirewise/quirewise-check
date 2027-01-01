@@ -217,3 +217,7 @@ the library changes before refreshing production locks.
 - internal planning markers.
 
 Text files up to 1 MiB are scanned; zip and tar/tgz members are scanned; binary files are recorded as skipped. The report lists pattern id, relative path and line number only. Findings are `1`; unreadable scan paths or invalid patterns are `2`.
+
+## M8-B candidate registration (ruleset 2027.01.01.1)
+
+`bmp`, `ico`, `icns`, `gif`, `pnm`, `qoi` and `tga` are registered non-baseline public native libraries with `allowed` edges to their declared dependencies (`types`; `ico -> bmp, png`; `icns -> png`). `image` is allowed to consume all seven; `pdf` is allowed to consume `bmp` for its migrated BMP consumer. These are authorized dependency edges, not rule relaxations. The public `runtime-lock.json` and `integration.json` remain at the r1 release pins; candidate commits stay in the isolated candidate lock until publication.

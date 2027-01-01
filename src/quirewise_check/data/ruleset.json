@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "name": "quirewise-check-ruleset",
-  "version": "2026.12.26.2",
+  "version": "2027.01.01.1",
   "description": "Quirewise merge, release and dependency upgrade checks for the published libraries, SDK and command line tools.",
   "phases": [
     "merge",
@@ -95,12 +95,16 @@
     ],
     "image": [
       "av1",
+      "bmp",
       "bzip2",
       "ccitt",
       "core",
       "deflate",
+      "gif",
       "heif",
       "hevc",
+      "icns",
+      "ico",
       "imgproc",
       "ir",
       "jp2",
@@ -109,12 +113,16 @@
       "lzma",
       "pixel",
       "png",
+      "pnm",
+      "qoi",
+      "tga",
       "tiff",
       "types",
       "vision",
       "webp"
     ],
     "pdf": [
+      "bmp",
       "ccitt",
       "core",
       "crypto",
@@ -274,6 +282,30 @@
       "geometry",
       "imgproc",
       "pixel",
+      "types"
+    ],
+    "bmp": [
+      "types"
+    ],
+    "ico": [
+      "bmp",
+      "png",
+      "types"
+    ],
+    "icns": [
+      "png",
+      "types"
+    ],
+    "pnm": [
+      "types"
+    ],
+    "qoi": [
+      "types"
+    ],
+    "tga": [
+      "types"
+    ],
+    "gif": [
       "types"
     ]
   },
@@ -715,6 +747,62 @@
     },
     "vision": {
       "repo": "quirewise-vision",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true
+    },
+    "bmp": {
+      "repo": "quirewise-bmp",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true
+    },
+    "ico": {
+      "repo": "quirewise-ico",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true
+    },
+    "icns": {
+      "repo": "quirewise-icns",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true
+    },
+    "pnm": {
+      "repo": "quirewise-pnm",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true
+    },
+    "qoi": {
+      "repo": "quirewise-qoi",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true
+    },
+    "tga": {
+      "repo": "quirewise-tga",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true
+    },
+    "gif": {
+      "repo": "quirewise-gif",
       "product_type": "library",
       "visibility": "public",
       "has_native_code": true,

@@ -171,3 +171,7 @@ Coordinated cross-repository migrations can temporarily produce findings that ar
 - The `workspace` command scans every public repository in scope for P12 internal-material findings and reports them in its P12 item; it is therefore a real per-repository public-tree check, not only a dependency-graph comparison.
 - Release ABI evidence is a verified binding artefact supplied by the release pipeline; this tool does not itself build dynamic libraries or prove binary ABI compatibility.
 - Organization variables, branch protection, required-check enforcement and Actions execution cannot be verified by local runs. The reusable workflow and local gate implement the intended protocol, but remote configuration must be verified separately.
+
+## M8-B local candidate ruleset (2027.01.01.1)
+
+This candidate ruleset registers the new first-party format libraries `bmp`, `ico`, `icns`, `gif`, `pnm`, `qoi` and `tga` as non-baseline public native packages, with reviewed peer-export snapshots. `image` may consume all seven; `ico` may consume `bmp`/`png`; `icns` may consume `png`; `pdf` may consume `bmp` for its migrated BMP image consumer. The historical 25-repository baseline is unchanged. `data/runtime-lock.json` and `data/integration.json` remain the published r1 pins: the new libraries exist only in the isolated local candidate, so their commits are recorded in the candidate lock under the M8-B evidence area and must not be written into the public runtime lock before publication.

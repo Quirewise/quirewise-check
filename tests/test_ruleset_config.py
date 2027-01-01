@@ -137,7 +137,7 @@ class RulesetAndConfig(unittest.TestCase):
         self.assertEqual(RULESET.peer_exports["graphics"],
                          ["quirewise/graphics/display_list.h", "quirewise/graphics/graphics.h"])
         self.assertEqual(set(RULESET.allowed["pdf"]), {
-            "ccitt", "core", "crypto", "deflate", "font", "geometry", "imgproc",
+            "bmp", "ccitt", "core", "crypto", "deflate", "font", "geometry", "imgproc",
             "ir", "jbig2", "jp2", "jpeg", "layout", "png", "shaping", "types",
             "unicode", "vision"})
         self.assertEqual(set(RULESET.allowed["pdf_view"]),
@@ -158,6 +158,37 @@ class RulesetAndConfig(unittest.TestCase):
         with self.assertRaisesRegex(RulesetError,
                                     "missing registered non-baseline public native packages"):
             validate_peer_exports(RULESET.data, data)
+
+    def test_m8b_format_libraries_registered_as_non_baseline_peers(self):
+        expected = {
+            "bmp": ["types"],
+            "ico": ["bmp", "png", "types"],
+            "icns": ["png", "types"],
+            "gif": ["types"],
+            "pnm": ["types"],
+            "qoi": ["types"],
+            "tga": ["types"],
+        }
+        for name, dependencies in expected.items():
+            profile = RULESET.repositories[name]
+            self.assertEqual(profile["repo"], "quirewise-" + name)
+            self.assertEqual(profile["product_type"], "library")
+            self.assertEqual(profile["visibility"], "public")
+            self.assertTrue(profile["has_native_code"])
+            self.assertFalse(profile["baseline_package"])
+            self.assertTrue(profile["public_context"])
+            self.assertEqual(RULESET.allowed[name], dependencies)
+            self.assertNotIn(name, RULESET.baseline)
+            self.assertIn(name, RULESET.peer_exports)
+            for product in ("image", "image-sdk", "pdf", "pdf-sdk", "cli"):
+                self.assertNotIn(product, RULESET.allowed[name])
+        for name in expected:
+            self.assertIn(name, RULESET.allowed["image"])
+        self.assertIn("bmp", RULESET.allowed["pdf"])
+        self.assertEqual(RULESET.peer_exports["bmp"],
+                         ["quirewise/bmp/bmp.h", "quirewise/bmp/stream.h"])
+        self.assertEqual(RULESET.peer_exports["gif"],
+                         ["quirewise/gif/gif.h", "quirewise/gif/gif_meta.h"])
 
     def test_default_optional_configuration(self):
         result = resolve_config(None, RULESET, "types", "merge")

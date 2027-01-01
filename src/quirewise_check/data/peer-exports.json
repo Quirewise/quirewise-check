@@ -149,6 +149,57 @@
       "exports": [
         "quirewise/vision/vision.h"
       ]
+    },
+    "bmp": {
+      "repo": "quirewise-bmp",
+      "sha": "6ef01fa9f45bdd63567c1acef4f7520dcfb87f34",
+      "exports": [
+        "quirewise/bmp/bmp.h",
+        "quirewise/bmp/stream.h"
+      ]
+    },
+    "ico": {
+      "repo": "quirewise-ico",
+      "sha": "8c304a327c1a1d7ba1627bc5eb968762766c3f3d",
+      "exports": [
+        "quirewise/ico/ico.h"
+      ]
+    },
+    "icns": {
+      "repo": "quirewise-icns",
+      "sha": "5b0cce5557d517f55d745a0447566e0d82614da6",
+      "exports": [
+        "quirewise/icns/icns.h"
+      ]
+    },
+    "pnm": {
+      "repo": "quirewise-pnm",
+      "sha": "5fcf6af6cd24aac1205b35de8e3172e77e96ca32",
+      "exports": [
+        "quirewise/pnm/pnm.h"
+      ]
+    },
+    "qoi": {
+      "repo": "quirewise-qoi",
+      "sha": "f520277e3335ddf5e4251a1b31abc537dcca5264",
+      "exports": [
+        "quirewise/qoi/qoi.h"
+      ]
+    },
+    "tga": {
+      "repo": "quirewise-tga",
+      "sha": "bd6e67fe04160b32e98cd2947c0ec4292703dd58",
+      "exports": [
+        "quirewise/tga/tga.h"
+      ]
+    },
+    "gif": {
+      "repo": "quirewise-gif",
+      "sha": "9ab1591117a848f36445fac099d179b4848b0241",
+      "exports": [
+        "quirewise/gif/gif.h",
+        "quirewise/gif/gif_meta.h"
+      ]
     }
   }
 }
